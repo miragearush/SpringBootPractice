@@ -1,8 +1,15 @@
 package com.example.firstspringboot.Entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="product")
 public class Product {
+    @Id
     private Integer productId;
+    @Column(name = "name")
     private String name;
+
     private Double price;
 
     public Integer getProductId() {

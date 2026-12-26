@@ -1,21 +1,14 @@
 package com.example.firstspringboot.Repository;
 
 import com.example.firstspringboot.Entity.Product;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
-import java.util.ArrayList;
 import java.util.List;
 
+public interface ProductRepository extends JpaRepository<Product,Integer> {
+    // derived query
+    List<Product> findByName(String name);
+    List<Product>findByName(Integer Id);
 
-@Repository
-public class ProductRepository implements IProductRepository{
-     private List<Product> productList = new ArrayList<>();
-
-    public List<Product> getAllProducts() {
-        return productList;
-    }
-
-    public void addProduct(Product product) {
-        productList.add(product);
-    }
 }

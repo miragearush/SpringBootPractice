@@ -1,7 +1,7 @@
 package com.example.firstspringboot.Service;
 
 import com.example.firstspringboot.Entity.Product;
-import com.example.firstspringboot.Repository.IProductRepository;
+import com.example.firstspringboot.Repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,7 +11,7 @@ import java.util.List;
 public class ProductService implements IProductService {
 
     @Autowired
-    IProductRepository productRepository;
+    ProductRepository productRepository;
 
 //    @Autowired
 //    ProductService(IProductRepository productRepository) {
@@ -33,12 +33,12 @@ public class ProductService implements IProductService {
      */
 
     public List<Product> getAllProducts() {
-        List<Product> productList =  productRepository.getAllProducts();
+        List<Product> productList =  productRepository.findAll();
         return productList;
     }
 
     public void addProduct(Product product) {
-        productRepository.addProduct(product);
+        productRepository.save(product);
     }
 }
 /**

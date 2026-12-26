@@ -2,7 +2,6 @@ package com.example.firstspringboot;
 
 import com.example.firstspringboot.Entity.Product;
 import com.example.firstspringboot.Service.IProductService;
-import com.example.firstspringboot.Service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -40,6 +39,5 @@ public class FirstSpringBootApplication implements CommandLineRunner {
         for(Product product:productList) {
             System.out.println(product.getName());
         }
-
     }
 }
