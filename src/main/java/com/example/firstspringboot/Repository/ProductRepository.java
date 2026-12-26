@@ -11,4 +11,8 @@ public interface ProductRepository extends JpaRepository<Product,Integer> {
     List<Product> findByName(String name);
     List<Product>findByName(Integer Id);
 
+//    // jpql
+//    @Query("select c.customerName from Customer c where c.customerId=101")
+//    List<Product> getMyCustomorName(Integer id);
+
 }

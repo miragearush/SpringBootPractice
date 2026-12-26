@@ -6,7 +6,9 @@ import jakarta.persistence.*;
 @Table(name="product")
 public class Product {
     @Id
-    private Integer productId;
+    //@GeneratedValue(strategy=GenerationType.IDENTITY)
+    private Integer productId;// product_id <-snake case
+
     @Column(name = "name")
     private String name;
 
