@@ -1,6 +1,7 @@
 package com.example.firstspringboot.Entity;
 
 import jakarta.persistence.*;
+import org.antlr.v4.runtime.misc.NotNull;
 
 @Entity
 public class Address {

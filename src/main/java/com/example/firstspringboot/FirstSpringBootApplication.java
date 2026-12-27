@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.Scope;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -25,11 +27,17 @@ public class FirstSpringBootApplication implements CommandLineRunner {
     ICustomerService customerService;
 
     public static void main(String[] args) {
-        SpringApplication.run(FirstSpringBootApplication.class, args);
+        // returns a implementation of IOC container
+       ApplicationContext applicationContext = SpringApplication.run(FirstSpringBootApplication.class, args);
+      // getBean method is used to get the bean of any class that is managed by the IOC Container
+       IProductService ps1 = applicationContext.getBean(IProductService.class);
+        System.out.println(ps1);
+
     }
 
     @Override
     public void run(String... args) throws Exception {
+        System.out.println(productService);
         Product p1 = new Product();
         p1.setName("colgate");
         p1.setPrice(100.0);
@@ -77,6 +85,13 @@ public class FirstSpringBootApplication implements CommandLineRunner {
         for(Customer cust:customerList) {
             System.out.println(cust);
         }
+
+//        Product p3 = new Product();
+//        p3.setName("Tongue Cleaner");
+//        p3.setPrice(20.0);
+//        p3.setProductId(11);
+//        productService.addProduct(p3);
+
 
     }
 }

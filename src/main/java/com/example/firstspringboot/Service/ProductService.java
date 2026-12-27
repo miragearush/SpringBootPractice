@@ -3,11 +3,13 @@ package com.example.firstspringboot.Service;
 import com.example.firstspringboot.Entity.Product;
 import com.example.firstspringboot.Repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@Scope("prototype") // every time new bean / object will get created
 public class ProductService implements IProductService {
 
     @Autowired
