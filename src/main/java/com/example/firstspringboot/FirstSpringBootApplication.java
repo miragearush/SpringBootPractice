@@ -40,8 +40,8 @@ public class FirstSpringBootApplication implements CommandLineRunner {
         p2.setPrice(60.0);
         p2.setProductId(51);
 
-        productService.addProduct(p1);
-        productService.addProduct(p2);
+//        productService.addProduct(p1);
+//        productService.addProduct(p2);
 
         List<Product> productList = productService.getAllProducts();
 

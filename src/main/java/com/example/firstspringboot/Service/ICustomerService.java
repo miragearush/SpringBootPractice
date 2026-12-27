@@ -10,4 +10,7 @@ public interface ICustomerService {
     void addCustomer(Customer customer);
     List<Customer>findAllCustomer();
     Page<Customer> findCustomerByPage(Pageable pageable);
+    Customer findCustomerById(Integer id);
+    void updateCustomer(Integer id,Customer customer);
+    void deleteCustomer(Integer id);
 }
